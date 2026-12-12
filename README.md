@@ -1,6 +1,6 @@
 # StoryRoom
 
-StoryRoom is an open-world builder for ChatGPT and Claude. Build a cast, a city, or an account of real events in conversation. The people, places, 3D models, scenes, images, and sources you save belong to the same project. You decide what becomes canon and can open Story Workspace to check exactly what your assistant saved.
+StoryRoom is an open-world builder for ChatGPT, Claude, and Cursor. Build a cast, a city, or an account of real events in conversation. The people, places, 3D models, scenes, images, and sources you save belong to the same project. You decide what becomes canon and can open Story Workspace to check exactly what your assistant saved.
 
 A building can have a measured footprint, floors, and rooms. A scene can take place in one of those rooms. If an object moves during a story event, you can inspect its earlier placement and check the evidence for who witnessed the move or when the audience learned about it.
 
@@ -8,12 +8,13 @@ A building can have a measured footprint, floors, and rooms. A scene can take pl
 
 ## Connect and start
 
-Hosted access requires a Google account authorized for StoryRoom. The homepage lists current invitation availability. If StoryRoom is already available in your ChatGPT workspace or Claude connectors, connect it there. For a custom connection, use the remote MCP server URL `https://storyroom.gorombo.com/mcp` and select OAuth. Your host must allow custom connections.
+Hosted access requires a Google account authorized for StoryRoom. The homepage lists current invitation availability. If StoryRoom is already available in your ChatGPT workspace, Claude connectors, or Cursor tools, connect it there. For a custom connection, use the remote MCP server URL `https://storyroom.gorombo.com/mcp` and select OAuth. Your host must allow custom connections.
 
 | Host | Connect |
 | --- | --- |
 | **ChatGPT** | In **Plugins**, use the plus button to add a custom MCP server. Name it **StoryRoom**, enter the server URL, choose OAuth with automatic client registration, and create the plugin. Install it, complete sign-in, then start a chat and select StoryRoom using `@`. [OpenAI connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) |
 | **Claude** | In **Customize → Connectors**, add a custom web connector named **StoryRoom** and enter the server URL. For OAuth client registration, choose **Register automatically**. Add the connector, select **Connect**, and sign in. Enable the connector in the conversation. In a managed organization, an administrator may need to add it first. [Claude connection guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) |
+| **Cursor** | Add StoryRoom as a remote MCP server with URL `https://storyroom.gorombo.com/mcp`, start the OAuth connection, and complete sign-in in the browser. Cursor registers its supported desktop, web, and loopback callbacks automatically. |
 
 **First use**
 
@@ -92,7 +93,7 @@ THE_AUGMENT_MCP_ENV_FILE=/path/to/mcp.env \
   .venv-mcp/bin/python -m uvicorn augment_mcp.app:create_app --factory --host 127.0.0.1 --port 8768
 ```
 
-Connect using the installation’s configured credentials. Call `service_status` to inspect API, database, and text-embedding readiness. Then call `describe_story_resources` to verify the story catalog. For hosted ChatGPT and Claude, follow [Connect and start](#connect-and-start).
+Connect using the installation’s configured credentials. Call `service_status` to inspect API, database, and text-embedding readiness. Then call `describe_story_resources` to verify the story catalog. For ChatGPT, Claude, and Cursor, follow [Connect and start](#connect-and-start).
 
 ## Support
 
